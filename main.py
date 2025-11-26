@@ -228,17 +228,21 @@ def resolver_e_exibir(
     # Detalhar cada caixa
     for j in caixas_usadas:
         itens_na_caixa = []
+        pesos_itens_na_caixa = []
         peso_total = 0.0
 
         for i in model.itens:
             if pyo.value(model.x[i, j]) > 0.5:
                 itens_na_caixa.append(int(i))
-                peso_total += float(pyo.value(model.peso[i]))
+                peso_item = float(pyo.value(model.peso[i]))
+                pesos_itens_na_caixa.append(peso_item)
+                peso_total += peso_item
 
         taxa_preenchimento = peso_total / capacidade if capacidade > 0 else 0.0
 
         print(f"\nCaixa {j}:")
         print(f"  Itens: {itens_na_caixa}")
+        print(f"  Pesos dos itens: {pesos_itens_na_caixa}")
         print(f"  Peso total: {peso_total:.2f}")
         print(f"  Taxa de preenchimento: {taxa_preenchimento * 100:.1f}%")
 
